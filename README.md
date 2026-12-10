@@ -61,7 +61,7 @@ Règle de promotion (seuils dans `params.yaml`, bloc `promotion`) :
 - `ecart_train_test_max` = 9469 : l'écart train/test (RMSE_test − RMSE_train) ne doit pas dépasser ce plafond (pas de mémorisation).
 
 Les alias sont gérés avec `MlflowClient.set_registered_model_alias` :
-- `@champion` sur la version qui respecte la règle de promotion et est la meilleure selon l'atelier 8.
+- `@champion` sur la version qui respecte la règle de promotion et est la meilleure selon l'atelier 8 (run 2cf78ae9c97b4005ae5ae063776932c1, version 1).
 - `@challenger` sur l'autre version.
 
 Charger le modèle champion :
