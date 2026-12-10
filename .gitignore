@@ -223,6 +223,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Données du projet (non versionnées)
-data/
+data/**/*.csv
 models/
 reports/
