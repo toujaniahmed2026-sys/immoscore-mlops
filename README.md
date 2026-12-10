@@ -51,3 +51,22 @@ mlflow server --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./
 ```
 
 Les répertoires `mlruns/`, `mlartifacts/` et le fichier `mlflow.db` sont ignorés par Git (voir `.gitignore`).
+
+## Registre de modèle et promotion
+
+Le modèle est enregistré dans MLflow sous le nom `immoscore-price-estimator`.
+
+Règle de promotion (seuils dans `params.yaml`, bloc `promotion`) :
+- `rmse_max` = 45757 : le RMSE de test ne doit pas dépasser ce plafond (non-régression).
+- `ecart_train_test_max` = 9469 : l'écart train/test (RMSE_test − RMSE_train) ne doit pas dépasser ce plafond (pas de mémorisation).
+
+Les alias sont gérés avec `MlflowClient.set_registered_model_alias` :
+- `@champion` sur la version qui respecte la règle de promotion et est la meilleure selon l'atelier 8.
+- `@challenger` sur l'autre version.
+
+Charger le modèle champion :
+
+```python
+import mlflow.pyfunc
+model = mlflow.pyfunc.load_model("models:/immoscore-price-estimator@champion")
+```
