@@ -4,7 +4,7 @@ import os
 import joblib
 import pandas as pd
 import yaml
-from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.metrics import root_mean_squared_error, r2_score
 
 
 def load_params(path="params.yaml"):
@@ -27,7 +27,7 @@ def load_xy(split_dir):
 def evaluate(model, X, y):
     pred = model.predict(X)
     return {
-        "rmse": float(mean_squared_error(y, pred)),
+        "rmse": float(root_mean_squared_error(y, pred)),
         "r2": float(r2_score(y, pred)),
     }
 
