@@ -8,3 +8,7 @@ train:
   n_estimators: 100
   seed: 42
   model: regression_lineaire
+
+promotion:
+  rmse_max: 45757
+  ecart_train_test_max: 9469
