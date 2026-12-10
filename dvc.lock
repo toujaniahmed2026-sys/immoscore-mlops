@@ -13,20 +13,20 @@ stages:
       size: 1179
     params:
       params.yaml:
-        process.corr_threshold: 0.6
+        process.corr_threshold: 0.4
     outs:
     - path: data/processed
       hash: md5
-      md5: cc28166d6f34eafa941e1563e4564935.dir
-      size: 60981
+      md5: 37d8d82aa7f6d3ca86c73ee0fe1589bd.dir
+      size: 116229
       nfiles: 1
   split:
     cmd: python src/split.py
     deps:
     - path: data/processed
       hash: md5
-      md5: cc28166d6f34eafa941e1563e4564935.dir
-      size: 60981
+      md5: 37d8d82aa7f6d3ca86c73ee0fe1589bd.dir
+      size: 116229
       nfiles: 1
     - path: src/split.py
       hash: md5
@@ -40,41 +40,43 @@ stages:
     outs:
     - path: data/split
       hash: md5
-      md5: 9a6eece535f9021f2eec19b672a84d0e.dir
-      size: 62519
+      md5: 3a706a2355d0cc2f99a8c32dbe116e6e.dir
+      size: 117846
       nfiles: 4
   train:
     cmd: python src/train.py
     deps:
     - path: data/split
       hash: md5
-      md5: 9a6eece535f9021f2eec19b672a84d0e.dir
-      size: 62519
+      md5: 3a706a2355d0cc2f99a8c32dbe116e6e.dir
+      size: 117846
       nfiles: 4
     - path: src/train.py
       hash: md5
-      md5: df1c1a6a8ff75d95ad1bdfc08ae26c2e
-      size: 1064
+      md5: d5947452dad84fc087ac0761bc50c075
+      size: 1382
     params:
       params.yaml:
+        train.model: regression_lineaire
         train.n_estimators: 100
+        train.seed: 42
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 5a541a698c28ada70b5859456dd6b8a7
-      size: 10330273
+      md5: c6cf663e3c69fc517446b2d67d3155da
+      size: 1185
   evaluate:
     cmd: python src/eval.py
     deps:
     - path: data/split
       hash: md5
-      md5: 9a6eece535f9021f2eec19b672a84d0e.dir
-      size: 62519
+      md5: 3a706a2355d0cc2f99a8c32dbe116e6e.dir
+      size: 117846
       nfiles: 4
     - path: models/model.pkl
       hash: md5
-      md5: 5a541a698c28ada70b5859456dd6b8a7
-      size: 10330273
+      md5: c6cf663e3c69fc517446b2d67d3155da
+      size: 1185
     - path: src/eval.py
       hash: md5
       md5: 71838db12a5ae3025fa80a97c4c6db4e
@@ -82,5 +84,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 3f568c8863d020e5f3d5750b605d5b0e
+      md5: fd1307059601cfeda10d953ff050ec89
       size: 166
