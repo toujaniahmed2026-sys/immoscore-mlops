@@ -1,7 +1,10 @@
 import json
 import os
+import subprocess
 
 import joblib
+import mlflow
+import mlflow.sklearn
 import pandas as pd
 import yaml
 from sklearn.metrics import root_mean_squared_error, r2_score
@@ -47,6 +50,31 @@ def main():
         "test": evaluate(model, X_test, y_test),
     }
     save_metrics(metrics, "reports/metrics.json")
+
+    # Instrumentation MLflow
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
+    flat_params = {}
+    for section, values in params.items():
+        for key, value in values.items():
+            flat_params[f"{section}.{key}"] = value
+    train_rmse = metrics["train"]["rmse"]
+    train_r2 = metrics["train"]["r2"]
+    test_rmse = metrics["test"]["rmse"]
+    test_r2 = metrics["test"]["r2"]
+    ecart_rmse = test_rmse - train_rmse
+
+    with mlflow.start_run():
+        mlflow.log_params(flat_params)
+        mlflow.log_metrics({
+            "rmse_train": train_rmse,
+            "r2_train": train_r2,
+            "rmse_test": test_rmse,
+            "r2_test": test_r2,
+            "ecart_rmse": ecart_rmse,
+        })
+        mlflow.sklearn.log_model(model, name="model", skops_trusted_types=["sklearn.tree._tree.Tree"])
+        mlflow.set_tag("git_commit", sha)
+        mlflow.log_artifact("dvc.lock")
 
 
 if __name__ == "__main__":

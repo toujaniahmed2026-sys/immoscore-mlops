@@ -226,3 +226,8 @@ __marimo__/
 data/**/*.csv
 models/
 reports/
+
+# MLflow (non versionné)
+mlruns/
+mlartifacts/
+mlflow.db
