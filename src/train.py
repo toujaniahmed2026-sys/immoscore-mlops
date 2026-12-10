@@ -17,8 +17,8 @@ def load_xy(split_dir):
     return X_train, y_train
 
 
-def train_model(X_train, y_train, seed):
-    model = RandomForestRegressor(n_estimators=100, random_state=seed)
+def train_model(X_train, y_train, seed, n_estimators):
+    model = RandomForestRegressor(n_estimators=n_estimators, random_state=seed)
     model.fit(X_train, y_train)
     return model
 
@@ -31,8 +31,9 @@ def save_model(model, path):
 def main():
     params = load_params()
     seed = params["split"]["seed"]
+    n_estimators = params["train"]["n_estimators"]
     X_train, y_train = load_xy("data/split")
-    model = train_model(X_train, y_train, seed)
+    model = train_model(X_train, y_train, seed, n_estimators)
     save_model(model, "models/model.pkl")
 
 
