@@ -27,6 +27,8 @@ stages:
       - src/train.py
       - data/split
     params:
+      - train.model
+      - train.seed
       - train.n_estimators
     outs:
       - models/model.pkl
