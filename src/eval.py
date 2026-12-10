@@ -72,7 +72,7 @@ def main():
             "r2_test": test_r2,
             "ecart_rmse": ecart_rmse,
         })
-        mlflow.sklearn.log_model(model, name="model", skops_trusted_types=["sklearn.tree._tree.Tree"])
+        mlflow.sklearn.log_model(model, name="model", skops_trusted_types=["sklearn.tree._tree.Tree"], registered_model_name="immoscore-price-estimator")
         mlflow.set_tag("git_commit", sha)
         mlflow.log_artifact("dvc.lock")
 
